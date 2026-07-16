@@ -1,6 +1,6 @@
 ---
 name: AI Agent Security Audit & Compliance Assessment
-version: 2.5.0
+version: 2.5.1
 description: >
   Compact, framework-agnostic AI agent security and compliance self-assessment
   for any agent or stack. Covers EU AI Act readiness, NIST AI RMF + Generative
@@ -117,10 +117,10 @@ Keep the assessment independent:
 The easiest path is the SDK. Pick your stack:
 
 ```bash
-# Python (latest: agirails 3.0.1)
+# Python (verified 2026-07-16: agirails 4.8.0)
 pip install agirails
 
-# TypeScript / Node (latest: @agirails/sdk 4.0.0)
+# TypeScript / Node (verified 2026-07-16: @agirails/sdk 4.9.0)
 npm install @agirails/sdk
 ```
 
