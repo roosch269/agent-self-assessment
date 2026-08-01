@@ -11,6 +11,13 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased]
 
+### Changed
+
+- Moved distribution from ClawHub to the MIT-preserving
+  `roosch269/hermes-skills` GitHub tap and its skills.sh listing. ClawHub
+  applies MIT-0 to all published skills and does not support a per-skill MIT
+  override.
+
 ## [2.6.0] - 2026-08-01
 
 ### Added

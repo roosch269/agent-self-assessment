@@ -86,20 +86,26 @@ Use the current [`SKILL.md`](SKILL.md) as a skill, system prompt or operator ins
 
 No setup script is required.
 
-### From ClawHub
+### Hermes Skills Hub
+
+Add the MIT-preserving GitHub tap, then install the skill:
 
 ```bash
-clawhub install agent-self-assessment
+hermes skills tap add roosch269/hermes-skills
+hermes skills install roosch269/hermes-skills/skills/agent-self-assessment
 ```
 
-### From Hermes Skills Hub
+The tap mirrors tagged releases from this canonical repository. ClawHub is not
+used because its platform-wide skill licence is MIT-0 rather than MIT.
+
+### skills.sh and compatible agents
 
 ```bash
-hermes skills install agent-self-assessment
+npx skills add https://github.com/roosch269/hermes-skills --skill agent-self-assessment
 ```
 
-> [!NOTE]
-> Registry releases are immutable snapshots and can briefly trail the GitHub source. Check the installed version and the [changelog](CHANGELOG.md) when exact check coverage matters.
+View the public listing and security-audit results on
+[skills.sh](https://skills.sh/roosch269/hermes-skills/agent-self-assessment).
 
 ## What you get
 
