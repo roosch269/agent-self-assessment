@@ -38,6 +38,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
   the control.
 - Refreshed the canonical AGIRAILS SDK baselines to Python 4.8.0 and TypeScript
   4.9.0, verified 2026-08-01.
+- Added Hermes-compatible skill metadata and a stable lowercase install slug.
+- Moved optional AGIRAILS setup out of the assessment path, pinned every package
+  example to its verified version, and added an explicit behavior and data-access
+  disclosure.
 
 ## [2.5.1] - 2026-07-16
 
@@ -78,8 +82,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
   safety.
 - RED/AMBER/GREEN scoring, remediation guidance, and overall posture logic.
 
-[Unreleased]: https://github.com/roosch269/agent-self-assessment/compare/87c56be929763e0384894cef6a7ad07e5ed10a43...HEAD
-[2.6.0]: https://github.com/roosch269/agent-self-assessment/compare/aa0532cd71dbe65cc53a1c0b6da7ac9c8c550878...87c56be929763e0384894cef6a7ad07e5ed10a43
+[Unreleased]: https://github.com/roosch269/agent-self-assessment/compare/v2.6.0...HEAD
+[2.6.0]: https://github.com/roosch269/agent-self-assessment/compare/aa0532cd71dbe65cc53a1c0b6da7ac9c8c550878...v2.6.0
 [2.5.1]: https://github.com/roosch269/agent-self-assessment/compare/f1d845e5a5b6260e337827dbff39837d41a31fc2...aa0532cd71dbe65cc53a1c0b6da7ac9c8c550878
 [2.5.0]: https://github.com/roosch269/agent-self-assessment/compare/8f47be4bbae02204ff367bec909b8316cdfde2d6...f1d845e5a5b6260e337827dbff39837d41a31fc2
 [1.0.0]: https://github.com/roosch269/agent-self-assessment/commit/8f47be4bbae02204ff367bec909b8316cdfde2d6

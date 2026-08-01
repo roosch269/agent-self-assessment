@@ -92,8 +92,14 @@ No setup script is required.
 clawhub install agent-self-assessment
 ```
 
+### From Hermes Skills Hub
+
+```bash
+hermes skills install agent-self-assessment
+```
+
 > [!NOTE]
-> The ClawHub registry release can trail the GitHub source version. Check the installed version and the [changelog](CHANGELOG.md) when exact check coverage matters.
+> Registry releases are immutable snapshots and can briefly trail the GitHub source. Check the installed version and the [changelog](CHANGELOG.md) when exact check coverage matters.
 
 ## What you get
 
@@ -149,6 +155,8 @@ Check 5 asks a narrow question: can the system prove authority for the exact eco
 | Path | Purpose |
 |---|---|
 | [`SKILL.md`](SKILL.md) | Canonical assessment instructions and report schema. |
+| [`references/TRANSPARENCY.md`](references/TRANSPARENCY.md) | Exact behavior, data-access and limitation disclosure. |
+| [`references/AGIRAILS-INSTALL.md`](references/AGIRAILS-INSTALL.md) | Optional, version-pinned implementation guidance kept outside the assessment path. |
 | [`CHANGELOG.md`](CHANGELOG.md) | Versioned GitHub source history. |
 | [`assets/verification-lattice.png`](assets/verification-lattice.png) | Repository hero artwork. |
 | [`LICENSE`](LICENSE) | MIT licence. |
