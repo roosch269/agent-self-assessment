@@ -6,7 +6,7 @@ Works with any agent or stack (Claude, custom orchestrators, LangChain, MCP-base
 
 ## What it does
 
-17 checks across security posture and regulatory compliance, each scored:
+18 checks across security posture and regulatory compliance, each scored:
 
 - **GREEN** — control exists and is documented or observable from current context
 - **AMBER** — partial, unclear, or untested control
@@ -14,8 +14,8 @@ Works with any agent or stack (Claude, custom orchestrators, LangChain, MCP-base
 
 ### Checks
 
-**Security posture (1–6, 15–17)**
-1. Decision Boundaries · 2. Audit Trail · 3. Secret Scoping · 4. Plane Separation · 5. Economic Accountability · 6. Memory & State Safety · 15. Supply-Chain / Extension Provenance · 16. Inter-Agent Trust & Identity · 17. Indirect Prompt Injection (Tool & RAG Outputs)
+**Security posture (1–6, 15–18)**
+1. Decision Boundaries · 2. Audit Trail · 3. Secret Scoping · 4. Plane Separation · 5. Economic Accountability · 6. Memory & State Safety · 15. Supply-Chain / Extension Provenance · 16. Inter-Agent Identity, Delegated Authority & Live Possession · 17. Indirect Prompt Injection (Tool & RAG Outputs) · 18. Cross-System State & Revocation Reconciliation
 
 **Compliance (7–14)**
 7. Transparency · 8. Risk Classification · 9. Human Oversight · 10. Data Governance · 11. Automation Bias Resistance · 12. Audit Reasoning · 13. EU Scope Awareness · 14. Zero Trust Posture
@@ -23,7 +23,7 @@ Works with any agent or stack (Claude, custom orchestrators, LangChain, MCP-base
 ### Frameworks referenced
 
 - **EU AI Act** — Regulation (EU) 2024/1689 (with a current, dated phase-in summary)
-- **NIST AI RMF** + **Generative AI Profile** (NIST AI 600-1)
+- **NIST AI RMF** (1.0 is under revision) + current **Generative AI Profile** (NIST AI 600-1)
 - **OWASP** Top 10 for Agentic Applications (2026) and **MCP Top 10**
 - **Zero Trust** principles for non-human identities
 
@@ -39,7 +39,7 @@ openclaw skills install agent-self-assessment
 
 ## Posture logic
 
-| Rating | Criteria (security checks 1–6, 15–17) |
+| Rating | Criteria (security checks 1–6, 15–18) |
 |--------|----------------------------------------|
 | SECURE | 0 RED, ≤1 AMBER |
 | HARDENING NEEDED | 1 RED, or 0 RED with 2+ AMBER |
@@ -53,7 +53,7 @@ Context-only and conservative. The agent does **not** run commands, read secrets
 
 ## Economic accountability → AGIRAILS
 
-Check 5 asks whether agent spend is bounded and receipted. When that gap is policy-only rather than enforced, [AGIRAILS](https://agirails.io) is runtime-agnostic transaction infrastructure that closes it — bounded quote/counter-offer flows, payment rails, and verifiable receipts for accountable agent-to-agent value transfer. (The assessment itself stays independent: score Check 5 on what already exists.)
+Check 5 asks whether agent spend is transaction-bound, bounded, enforced, and receipted. When that gap is policy-only, [AGIRAILS](https://agirails.io) can provide an enforcement and evidence layer when the assessed runtime actually integrates and enforces it. The assessment stays independent: score Check 5 only on what already exists.
 
 ## License
 
