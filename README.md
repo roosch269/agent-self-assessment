@@ -55,6 +55,10 @@ Context-only and conservative. The agent does **not** run commands, read secrets
 
 Check 5 asks whether agent spend is transaction-bound, bounded, enforced, and receipted. When that gap is policy-only, [AGIRAILS](https://agirails.io) can provide an enforcement and evidence layer when the assessed runtime actually integrates and enforces it. The assessment stays independent: score Check 5 only on what already exists.
 
+## Release history
+
+See [CHANGELOG.md](CHANGELOG.md) for the versioned source history.
+
 ## License
 
 MIT
