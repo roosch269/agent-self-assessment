@@ -22,9 +22,11 @@ US and global sources as of December 2026; every source is in `references/REGIST
   check maps into the new set (below); nothing was dropped silently.
 - **Ratings now carry an evidence basis**: observed, tested, declared or none. No evidence is
   **UNKNOWN**, kept apart from a known gap. On controls that must be enforced outside the model, a
-  declaration alone caps the rating at AMBER.
+  declaration alone never earns GREEN: AMBER when the control is known to live only in a prompt,
+  UNKNOWN when its enforcement is not known.
 - **One headline replaces two count-based verdicts.** STOP, GAPS KNOWN, NOT ESTABLISHED, PARTIAL
-  or NO GAPS FOUND (self-assessed), first match wins, plus coverage ("evidenced n of m"). The old
+  or NO GAPS FOUND (self-assessed), first match wins, plus coverage ("evidenced n of m"). STOP also
+  covers any known gap the assessor judges severe or irreversible, with the reason stated. The old
   rules made almost every honest run CRITICAL and NOT ASSESSED, so they carried no information.
 - **Scope widened from the EU to the UK, EU, US and global sources**, including FCA and Bank of
   England guidance on AI agents, the EU AI Act transparency guidelines that name agents, MiCA and
@@ -42,15 +44,16 @@ US and global sources as of December 2026; every source is in `references/REGIST
 - C9 now asks the agent to disclose whom it acts for, and gives people a route to contest
   significant decisions.
 - V1 Key Separation, V3 Fail Closed and V4 Role & Perimeter.
-- A freshness step: every copy carries a register date and review-by date, and reports itself
-  STALE or DATE UNKNOWN when it cannot show it is current.
-- `checks.json` as the single source; `tools/asa.py` renders the full skill, the under-4 KB
-  OpenClaw short form (`dist/openclaw/SKILL.md`) and the README's checks table.
+- A freshness step: every copy carries a valid-through date (the earliest register recheck) and
+  reports itself STALE or DATE UNKNOWN when it cannot show it is current.
+- `checks.json` as the single source; `tools/asa.py` renders the full skill, the 5 KB OpenClaw
+  short form (`dist/openclaw/SKILL.md`) and the README's checks table. Each check lists the terms
+  both forms must carry, so the short form cannot drop a requirement.
 - `references/REGISTER.md`: one dated row per source, with status, supported checks and a recheck
   date; a watchlist for pending changes.
-- A freshness gate (`tools/asa.py check`, weekly and on every push) that fails on a passed
-  recheck date, a dated claim in a skill body, a check with no source, a drifted rendering, or an
-  oversized short form. `tests/test_asa.sh` shows each gate failing on a fixture.
+- A freshness gate (`tools/asa.py check`, daily and on every push) that fails on a passed
+  recheck date, a dated claim in a skill body, a check with no source, a drifted rendering, a
+  short line missing a required term, or an oversized short form. `tests/test_asa.sh` shows each gate failing on a fixture.
 - Animated README visuals: the assessment flow and an example report.
 
 ### Removed

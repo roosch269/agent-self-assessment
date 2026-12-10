@@ -35,7 +35,7 @@ and writes one report with a headline and its coverage.
   caps an enforcement control at AMBER, and why missing evidence is reported as UNKNOWN.
 - The register maps checks to sources; it does not say that a regime applies to you. Most
   agent-specific guidance so far is non-binding and written for regulated financial firms.
-- Each copy carries a review-by date. A copy past it reports itself STALE.
+- Each copy carries a valid-through date: the earliest recheck in the register. A copy past it reports itself STALE.
 
 ## Design principle
 

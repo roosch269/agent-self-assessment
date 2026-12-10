@@ -1,14 +1,15 @@
 # Keeps the assessment honest about time.
-# Red when: a rendered skill drifts from checks.json, the short form passes 4096 bytes,
-# a dated claim leaks into a skill body, a check loses its register support, or any
-# register recheck date (or the skill's review-by) has passed.
-# The weekly run is what makes staleness loud: no commit is needed for it to go red.
+# Red when: a rendered skill drifts from checks.json, the short form passes 5120 bytes,
+# a short line drops a required term, a dated claim leaks into a skill body, a check loses its
+# register support, or any register recheck date (or the core review date) has passed.
+# The daily run is what makes staleness loud: no commit is needed for it to go red.
+# A recheck date is the last day a row counts as current, so the run the day after goes red.
 name: freshness
 on:
   push:
   pull_request:
   schedule:
-    - cron: "17 6 * * 1"
+    - cron: "17 6 * * *"
   workflow_dispatch:
 permissions:
   contents: read

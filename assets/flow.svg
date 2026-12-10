@@ -64,7 +64,7 @@
     @media (prefers-reduced-motion: reduce){
       .edge,.G,.A,.U,.q,.chip,.r-hit,.halo,.cov,.diamond,.c1,.c2,.c3,.c4{animation:none}
       .G{fill:#123a22;stroke:#3fcf6a}.A{fill:#3a2c10;stroke:#f0b13e}.U{stroke:#9a9bb8;stroke-dasharray:4 4}
-      .q,.cov{opacity:1}.r-hit{fill:#2a2a3c;stroke:#e9e8ff}
+      .q,.cov{opacity:1}.r-hit{fill:#2a2a3c;stroke:#e9e8ff}.pulse{display:none}
     }
   </style>
 
@@ -124,7 +124,7 @@
   <!-- value grid -->
   <text class="cap" x="640" y="370">VALUE MODULE</text>
   <rect class="tile G" x="640" y="384" width="56" height="56" rx="10" style="animation-delay:1.7s"/>
-  <rect class="tile A" x="708" y="384" width="56" height="56" rx="10" style="animation-delay:1.88s"/>
+  <rect class="tile U" x="708" y="384" width="56" height="56" rx="10" style="animation-delay:1.88s"/>
   <rect class="tile G" x="776" y="384" width="56" height="56" rx="10" style="animation-delay:2.06s"/>
   <rect class="tile U" x="844" y="384" width="56" height="56" rx="10" style="animation-delay:2.24s"/>
   <text class="id" x="668" y="417" text-anchor="middle">V1</text><text class="id" x="736" y="417" text-anchor="middle">V2</text>
@@ -136,7 +136,7 @@
   <text class="cap" x="876" y="229">EVIDENCE</text>
   <rect class="chip c1" x="874" y="240" width="102" height="20" rx="10"/><text class="sub" x="925" y="254" text-anchor="middle">observed</text>
   <rect class="chip c2" x="874" y="265" width="102" height="20" rx="10"/><text class="sub" x="925" y="279" text-anchor="middle">tested</text>
-  <rect class="chip c3" x="874" y="290" width="102" height="20" rx="10"/><text class="sub" x="925" y="304" text-anchor="middle">declared ≤ amber</text>
+  <rect class="chip c3" x="874" y="290" width="102" height="20" rx="10"/><text class="sub" x="925" y="304" text-anchor="middle">declared ≠ enforced</text>
   <rect class="chip c4" x="874" y="315" width="102" height="20" rx="10"/><text class="sub" x="925" y="329" text-anchor="middle">none = unknown</text>
 
   <!-- headline ladder -->
@@ -148,7 +148,7 @@
   <rect class="r" x="1030" y="272" width="140" height="34" rx="9" stroke="#9a7a2e"/><text class="rung" x="1100" y="294" text-anchor="middle" fill="#f0b13e">PARTIAL</text>
   <rect class="r" x="1030" y="314" width="140" height="34" rx="9" stroke="#2f7d47"/><text class="rung" x="1100" y="336" text-anchor="middle" fill="#3fcf6a">NO GAPS FOUND</text>
   <text class="sub" x="1100" y="364" text-anchor="middle">first match wins</text>
-  <g class="cov"><text class="sub" x="1100" y="392" text-anchor="middle" fill="#e9e8ff">evidenced 11 of 13</text></g>
+  <g class="cov"><text class="sub" x="1100" y="392" text-anchor="middle" fill="#e9e8ff">evidenced 10 of 13</text></g>
 
   <!-- pulses (SMIL, synced to a 12 s loop) -->
   <circle class="pulse" r="4.5" opacity="0"><animateMotion dur="0.45s" begin="loop.begin+0.2s" fill="freeze"><mpath href="#p-ab"/></animateMotion><set attributeName="opacity" to="1" begin="loop.begin+0.2s" dur="0.45s"/></circle>

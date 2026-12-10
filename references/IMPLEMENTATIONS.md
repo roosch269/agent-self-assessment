@@ -20,7 +20,7 @@ counts the same.
 
 Check each one's current status in [`REGISTER.md`](REGISTER.md) before relying on it.
 
-- **Agent Payments Protocol (AP2):** key-bound checkout and payment mandates; requires that the agent cannot access the signing key. Relevant to V1 and V2. https://ap2-protocol.org
+- **Agent Payments Protocol (AP2):** key-bound checkout and payment mandates; the agent provider's mandate-signing key is kept from the agent. Relevant to V1 and V2. https://ap2-protocol.org
 - **Agent2Agent (A2A):** authenticated agent-to-agent requests and signed Agent Cards. Relevant to C2. https://a2a-protocol.org
 - **Model Context Protocol (MCP) authorization:** audience-bound tokens and no token passthrough for tool servers. Relevant to C2. https://modelcontextprotocol.io
 - **ERC-8004 (draft):** on-chain agent identity and reputation registries; its validation registry is not yet deployed. Relevant to C2. https://eips.ethereum.org/EIPS/eip-8004

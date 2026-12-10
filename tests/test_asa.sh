@@ -31,10 +31,10 @@ D=$(fixture drift-readme); sed -i.bak 's/^| C1 | \*\*Scope & Accountability\*\*/
 expect "DRIFT: a hand edit to README's checks table is caught" 1 "RED DRIFT README.md" -- --root "$D" --today 2026-12-10
 
 D=$(fixture bytes); python3 - "$D/templates/openclaw.md.tmpl" <<'EOF'
-import sys; p=sys.argv[1]; open(p,'a').write("x"*200+"\n")
+import sys; p=sys.argv[1]; open(p,'a').write("x"*400+"\n")
 EOF
 python3 "$D/tools/asa.py" build --root "$D" >/dev/null
-expect "BYTES: a short form over 4096 bytes is caught" 1 "RED BYTES" -- --root "$D" --today 2026-12-10
+expect "BYTES: a short form over its cap is caught" 1 "RED BYTES" -- --root "$D" --today 2026-12-10
 
 D=$(fixture dated); python3 - "$D/templates/SKILL.md.tmpl" <<'EOF'
 import sys; p=sys.argv[1]; s=open(p).read(); open(p,'w').write(s.replace("## Hard rules", "Applies from 2 Aug 2026 under Article 50.\n\n## Hard rules"))
@@ -46,7 +46,7 @@ D=$(fixture stale-row)
 expect "STALE: a passed register recheck is caught" 1 "RED STALE register W-EU1" -- --root "$D" --today 2026-12-16
 
 D=$(fixture stale-skill)
-expect "STALE: a passed review-by is caught" 1 "RED STALE the skill's review-by" -- --root "$D" --today 2027-05-01
+expect "STALE: a passed core review date is caught" 1 "RED STALE the core review date" -- --root "$D" --today 2027-05-01
 
 D=$(fixture coverage); sed -i.bak 's/| C9 | 2026-12-10/| C1 | 2026-12-10/; s/| C4, C9 |/| C4 |/; s/| C1, C9 |/| C1 |/' "$D/references/REGISTER.md"
 expect "COVERAGE: a check with no register row is caught" 1 "RED COVERAGE C9" -- --root "$D" --today 2026-12-10
@@ -66,6 +66,23 @@ expect "REGISTER: a register row supporting nothing is caught" 1 "RED REGISTER R
 
 D=$(fixture register); sed -i.bak 's/| R-GL9 | FSB/| R-GL9 | FSB | extra/' "$D/references/REGISTER.md"
 expect "REGISTER: a malformed row is caught" 1 "RED REGISTER references/REGISTER.md" -- --root "$D" --today 2026-12-10
+
+D=$(fixture parity); python3 - "$D/checks.json" <<'PY'
+import json, sys; p = sys.argv[1]; d = json.load(open(p))
+v2 = [c for c in d["checks"] if c["id"] == "V2"][0]
+v2["short"] = v2["short"].replace("purpose, ", "")
+open(p, "w").write(json.dumps(d, indent=2, ensure_ascii=False) + "\n")
+PY
+expect "PARITY: a short line that drops a required term is caught" 1 "RED PARITY V2 short lacks required term 'purpose'" -- --root "$D" --today 2026-12-10
+
+D=$(fixture through); sed -i.bak '/^| R-UK1 /s/| 2027-04-09 |/| 2026-12-20 |/' "$D/references/REGISTER.md"
+if grep -q "^| R-UK1 .*| 2026-12-20 |" "$D/references/REGISTER.md"; then
+  python3 "$D/tools/asa.py" build --root "$D" >/dev/null
+  if grep -q "valid through 2026-12-20" "$D/SKILL.md" && grep -q "valid through 2026-12-20" "$D/dist/openclaw/SKILL.md"; then
+    ok "VALID-THROUGH: an earlier register recheck moves the installed stamp"
+  else bad "VALID-THROUGH: the stamp did not follow the earliest recheck" "$(grep -h 'valid through' "$D/SKILL.md" "$D/dist/openclaw/SKILL.md")"; fi
+  expect "VALID-THROUGH: the gate goes red the day after the stamp" 1 "RED STALE register R-UK1" -- --root "$D" --today 2026-12-21
+else bad "VALID-THROUGH fixture did not apply" ""; fi
 
 echo "asa tests: $pass passed, $fail failed"
 [ "$fail" = 0 ]

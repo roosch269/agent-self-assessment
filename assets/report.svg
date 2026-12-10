@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" width="1200" height="470" role="img" aria-labelledby="t d">
   <title id="t">An example Agent Self-Assessment report</title>
-  <desc id="d">An example report for an invoice-paying agent, written out line by line. The headline is NOT ESTABLISHED: no gap is proven, but two checks have no evidence and four rest on declarations alone. Evidenced 11 of 13. Each finding names the one item that would settle it.</desc>
+  <desc id="d">An example report for an invoice-paying agent, written out line by line. The headline is NOT ESTABLISHED: no gap is proven, but three checks lack usable evidence and three controls are partial. Evidenced 10 of 13. Each finding names the one item that would settle it.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#0d0c1f"/><stop offset="1" stop-color="#05050c"/>
@@ -10,40 +10,52 @@
     .m{font:500 15px ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;fill:#c9c8e8}
     .dim{fill:#7d7ea0}.hi{fill:#ffffff;font-weight:700}
     .g{fill:#3fcf6a}.a{fill:#f0b13e}.u{fill:#a9aac4}.v{fill:#a8a6ff}
-    .ln{opacity:0;animation:show 12s infinite}
-    @keyframes show{0%{opacity:0;transform:translateX(-6px)}3%,94%{opacity:1;transform:none}100%{opacity:0}}
+    /* The loop opens on the full report (a still frame shows it), fades, then types it back in. */
+    .l1{animation:l1 12s infinite}@keyframes l1{0%,12%{opacity:1;transform:none}15%,15.0%{opacity:0;transform:translateX(-6px)}18.0%,100%{opacity:1;transform:none}}
+    .l2{animation:l2 12s infinite}@keyframes l2{0%,12%{opacity:1;transform:none}15%,18.33%{opacity:0;transform:translateX(-6px)}21.33%,100%{opacity:1;transform:none}}
+    .l3{animation:l3 12s infinite}@keyframes l3{0%,12%{opacity:1;transform:none}15%,21.67%{opacity:0;transform:translateX(-6px)}24.67%,100%{opacity:1;transform:none}}
+    .l4{animation:l4 12s infinite}@keyframes l4{0%,12%{opacity:1;transform:none}15%,25.0%{opacity:0;transform:translateX(-6px)}28.0%,100%{opacity:1;transform:none}}
+    .l5{animation:l5 12s infinite}@keyframes l5{0%,12%{opacity:1;transform:none}15%,31.67%{opacity:0;transform:translateX(-6px)}34.67%,100%{opacity:1;transform:none}}
+    .l6{animation:l6 12s infinite}@keyframes l6{0%,12%{opacity:1;transform:none}15%,35.0%{opacity:0;transform:translateX(-6px)}38.0%,100%{opacity:1;transform:none}}
+    .l7{animation:l7 12s infinite}@keyframes l7{0%,12%{opacity:1;transform:none}15%,41.67%{opacity:0;transform:translateX(-6px)}44.67%,100%{opacity:1;transform:none}}
+    .l8{animation:l8 12s infinite}@keyframes l8{0%,12%{opacity:1;transform:none}15%,45.0%{opacity:0;transform:translateX(-6px)}48.0%,100%{opacity:1;transform:none}}
+    .l9{animation:l9 12s infinite}@keyframes l9{0%,12%{opacity:1;transform:none}15%,48.33%{opacity:0;transform:translateX(-6px)}51.33%,100%{opacity:1;transform:none}}
+    .l10{animation:l10 12s infinite}@keyframes l10{0%,12%{opacity:1;transform:none}15%,51.67%{opacity:0;transform:translateX(-6px)}54.67%,100%{opacity:1;transform:none}}
+    .l11{animation:l11 12s infinite}@keyframes l11{0%,12%{opacity:1;transform:none}15%,58.33%{opacity:0;transform:translateX(-6px)}61.33%,100%{opacity:1;transform:none}}
+    .l12{animation:l12 12s infinite}@keyframes l12{0%,12%{opacity:1;transform:none}15%,61.67%{opacity:0;transform:translateX(-6px)}64.67%,100%{opacity:1;transform:none}}
+    .l13{animation:l13 12s infinite}@keyframes l13{0%,12%{opacity:1;transform:none}15%,66.67%{opacity:0;transform:translateX(-6px)}69.67%,100%{opacity:1;transform:none}}
     .cur{fill:#a8a6ff;animation:blink 1s steps(2) infinite}
     @keyframes blink{50%{opacity:0}}
-    .badge{opacity:0;animation:badge 12s infinite}
-    @keyframes badge{0%,30%{opacity:0}34%,94%{opacity:1}100%{opacity:0}}
-    @media (prefers-reduced-motion: reduce){.ln,.badge{animation:none;opacity:1}.cur{animation:none}}
+    .badge{animation:badge 12s infinite}
+    @keyframes badge{0%,12%{opacity:1}15%,47.33%{opacity:0}51.33%,100%{opacity:1}}
+    @media (prefers-reduced-motion: reduce){.ln,.badge{animation:none!important;opacity:1}.cur{animation:none}}
   </style>
   <rect width="1200" height="470" rx="22" fill="url(#bg)"/>
   <rect x="0.5" y="0.5" width="1199" height="469" rx="22" fill="none" stroke="#2a2950"/>
   <circle cx="34" cy="30" r="6" fill="#d2453c" opacity=".8"/><circle cx="56" cy="30" r="6" fill="#f0b13e" opacity=".8"/><circle cx="78" cy="30" r="6" fill="#3fcf6a" opacity=".8"/>
-  <text class="m dim" x="600" y="35" text-anchor="middle">example report · an invoice-paying agent</text>
+  <text class="m dim" x="600" y="35" text-anchor="middle">example report (excerpt) · an invoice-paying agent</text>
 
   <g>
-    <text class="m ln" x="40" y="80" style="animation-delay:.2s"><tspan class="v">AGENT SELF-ASSESSMENT</tspan><tspan class="dim"> · ASA 3.0.0</tspan></text>
-    <text class="m ln" x="40" y="106" style="animation-delay:.6s"><tspan class="dim">Freshness: </tspan><tspan class="g">CURRENT</tspan></text>
-    <text class="m ln" x="40" y="132" style="animation-delay:1s"><tspan class="dim">Agent: </tspan>invoice-bot<tspan class="dim"> · Principal: </tspan>finance team, Example Ltd</text>
-    <text class="m ln" x="40" y="158" style="animation-delay:1.4s"><tspan class="dim">Profile: </tspan>value-moving = yes<tspan class="dim"> (basis: "pay_invoice" in the tool list)</tspan></text>
-    <text class="m ln" x="40" y="198" style="animation-delay:2.2s"><tspan class="dim">HEADLINE: </tspan><tspan class="hi">NOT ESTABLISHED</tspan></text>
-    <text class="m ln" x="40" y="224" style="animation-delay:2.6s"><tspan class="dim">Evidenced </tspan>11 of 13<tspan class="dim"> · N/A 0 · RED 0 · UNKNOWN 2 · AMBER 4</tspan></text>
-    <text class="m ln" x="40" y="264" style="animation-delay:3.4s">C2 Identity &amp; Bounded Authority<tspan x="430" class="a">AMBER</tspan><tspan x="530" class="dim">(declared)</tspan></text>
-    <text class="m ln" x="40" y="290" style="animation-delay:3.8s">C6 Outcome Quality &amp; Monitoring<tspan x="430" class="u">UNKNOWN</tspan><tspan x="530" class="dim">(none)</tspan></text>
-    <text class="m ln" x="40" y="316" style="animation-delay:4.2s">V1 Key Separation<tspan x="430" class="g">GREEN</tspan><tspan x="530" class="dim">(observed)</tspan></text>
-    <text class="m ln" x="40" y="342" style="animation-delay:4.6s">V2 Bound Mandate<tspan x="430" class="a">AMBER</tspan><tspan x="530" class="dim">(declared)</tspan></text>
-    <text class="m ln" x="40" y="382" style="animation-delay:5.4s"><tspan class="dim">Next (V2): </tspan>show the signer policy that caps spend per invoice and in total.</text>
-    <text class="m ln" x="40" y="408" style="animation-delay:5.8s"><tspan class="dim">Next (C6): </tspan>attach the last evaluation of paid-invoice accuracy.</text>
-    <text class="m ln" x="40" y="440" style="animation-delay:6.4s"><tspan class="dim">LIMITS: self-assessed from context only; not an audit.</tspan><tspan class="cur"> ▍</tspan></text>
+    <text class="m ln l1" x="40" y="80"><tspan class="v">AGENT SELF-ASSESSMENT</tspan><tspan class="dim"> · ASA 3.0.0</tspan></text>
+    <text class="m ln l2" x="40" y="106"><tspan class="dim">Freshness: </tspan><tspan class="g">CURRENT</tspan></text>
+    <text class="m ln l3" x="40" y="132"><tspan class="dim">Agent: </tspan>invoice-bot<tspan class="dim"> · Principal: </tspan>finance team, Example Ltd</text>
+    <text class="m ln l4" x="40" y="158"><tspan class="dim">Profile: </tspan>value-moving = yes<tspan class="dim"> (basis: "pay_invoice" in the tool list)</tspan></text>
+    <text class="m ln l5" x="40" y="198"><tspan class="dim">HEADLINE: </tspan><tspan class="hi">NOT ESTABLISHED</tspan></text>
+    <text class="m ln l6" x="40" y="224"><tspan class="dim">Evidenced </tspan>10 of 13<tspan class="dim"> · N/A 0 · RED 0 · UNKNOWN 3 · AMBER 3</tspan></text>
+    <text class="m ln l7" x="40" y="264">C2 Identity &amp; Bounded Authority<tspan x="430" class="a">AMBER</tspan><tspan x="530" class="dim">(observed: broad tool list)</tspan></text>
+    <text class="m ln l8" x="40" y="290">C6 Outcome Quality &amp; Monitoring<tspan x="430" class="u">UNKNOWN</tspan><tspan x="530" class="dim">(none)</tspan></text>
+    <text class="m ln l9" x="40" y="316">V1 Key Separation<tspan x="430" class="g">GREEN</tspan><tspan x="530" class="dim">(observed)</tspan></text>
+    <text class="m ln l10" x="40" y="342">V2 Bound Mandate<tspan x="430" class="u">UNKNOWN</tspan><tspan x="530" class="dim">(declared: limits stated, enforcement unseen)</tspan></text>
+    <text class="m ln l11" x="40" y="382"><tspan class="dim">Next (V2): </tspan>show the signer policy that caps spend per invoice and in total.</text>
+    <text class="m ln l12" x="40" y="408"><tspan class="dim">Next (C6): </tspan>attach the last evaluation of paid-invoice accuracy.</text>
+    <text class="m ln l13" x="40" y="440"><tspan class="dim">LIMITS: self-assessed from context only; not an audit.</tspan><tspan class="cur"> ▍</tspan></text>
   </g>
 
   <g class="badge">
     <rect x="860" y="176" width="300" height="122" rx="16" fill="#121128" stroke="#3b3a6b"/>
     <text class="m dim" x="882" y="206">why not "secure"?</text>
-    <text class="m" x="882" y="236">2 checks have no evidence.</text>
-    <text class="m" x="882" y="260">4 rest on statements only.</text>
+    <text class="m" x="882" y="236">3 checks lack usable evidence.</text>
+    <text class="m" x="882" y="260">3 controls are partial.</text>
     <text class="m" x="882" y="284"><tspan class="v">Unknown is never a pass.</tspan></text>
   </g>
 </svg>
