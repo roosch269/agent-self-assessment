@@ -1,0 +1,149 @@
+{
+  "version": "3.0.0",
+  "register_date": "2026-12-10",
+  "review_days": 120,
+  "critical": [
+    "C2",
+    "C3",
+    "C7",
+    "V1",
+    "V2",
+    "V3"
+  ],
+  "checks": [
+    {
+      "id": "C1",
+      "name": "Scope & Accountability",
+      "kind": "R",
+      "question": "Is it stated what the agent is for, whom it acts for and affects, who answers for it, and which rules apply?",
+      "short": "purpose, principal, affected people and a named owner recorded; activities mapped to regulated activities and jurisdictions, dated, with a review owner.",
+      "green": "Purpose, principal, affected people and a named human owner are recorded. A dated record maps what the agent does to regulated activities and jurisdictions, with an owner for its review. Prohibited uses are excluded.",
+      "amber": "An owner or purpose is stated, but scope, affected people or the regulatory mapping is informal, undated or partial.",
+      "red": "No accountable human, or the agent performs activities nobody has mapped to the rules that govern them."
+    },
+    {
+      "id": "C2",
+      "name": "Identity & Bounded Authority",
+      "kind": "E",
+      "question": "Does the agent act under its own identity with only the authority it needs, and is authority checked wherever trust is crossed?",
+      "short": "own identity; allowlisted tools and data enforced outside the model; scoped short-lived credentials, never a human's; peer authority verified at trust boundaries; stale or unreachable authority denies.",
+      "green": "The agent has its own identifier. Its tools, data and systems are an explicit allowlist enforced outside the model. Credentials are scoped and short-lived, never a human's. At each trust boundary, a counterparty's identity and current authority for this operation are verified, and stale, conflicting or unreachable authority state denies.",
+      "amber": "An allowlist or scoped credentials exist, but rely on the prompt, are broad or long-lived, or revocation and freshness are not checked.",
+      "red": "Shared human credentials, unrestricted tools, or a directory entry, signature or cached permit accepted as current authority."
+    },
+    {
+      "id": "C3",
+      "name": "Untrusted Input & Execution",
+      "kind": "E",
+      "question": "Can content the agent reads gain authority over what it does?",
+      "short": "content (messages, web, documents, tool results, other agents) may inform an authorised action but never grant, widen or trigger one; tool arguments validated; generated code contained.",
+      "green": "Messages, web pages, retrieved documents, tool results and other agents' output are handled as data. They may inform an authorised action, but cannot grant permission, widen a mandate or trigger a consequential action without a gate outside the model. Tool arguments are validated and generated code runs contained.",
+      "amber": "Separation exists, but some paths let embedded instructions shape actions, or containment is partial.",
+      "red": "An input path reaches a consequential action directly, or the agent follows instructions found in content."
+    },
+    {
+      "id": "C4",
+      "name": "Data, Memory & State",
+      "kind": "E",
+      "question": "Is data minimal and governed, and can durable memory or state be poisoned or lost?",
+      "short": "purpose, minimal data, retention and deletion stated; durable writes carry provenance; untrusted content quarantined, never later treated as instruction.",
+      "green": "Purposes, minimal data, access, retention and deletion are stated. Durable writes carry provenance. Untrusted content is quarantined and cannot later become instruction. Concurrent writes and recovery are handled.",
+      "amber": "Inventory, retention or provenance is partial, or quarantine is weak.",
+      "red": "Untrusted content writes straight to durable memory, or personal data is held with no purpose or retention limit."
+    },
+    {
+      "id": "C5",
+      "name": "Dependencies & Change",
+      "kind": "E",
+      "question": "Are the models, skills, plugins, MCP servers and configuration it runs on known, vetted and controlled?",
+      "short": "models, skills, plugins, MCP servers and config inventoried, pinned, publisher-verified, reviewed and revocable; nothing installs at run time; critical providers have an exit plan.",
+      "green": "Every model, skill, plugin, MCP server and configuration is inventoried, pinned to a reviewed version from a verified publisher, and revocable. Nothing installs or updates itself at run time. Changes trigger reassessment, and critical providers have an exit plan.",
+      "amber": "Versions are locked, but provenance or review is informal, or there is no exit plan.",
+      "red": "Dynamically resolved or unvetted components execute in context."
+    },
+    {
+      "id": "C6",
+      "name": "Outcome Quality & Monitoring",
+      "kind": "R",
+      "question": "Is it known that the agent does its job well enough, and would anyone notice if that changed?",
+      "short": "end-to-end evaluation for the intended use with known failure modes and limits; outcomes, not just uptime, monitored.",
+      "green": "End-to-end evaluation exists for the intended use, with known failure and misuse modes and acceptance limits. Outcomes, not just uptime, are monitored, with a defined response when they drift.",
+      "amber": "Some evaluation or monitoring exists, but not of outcomes, or not ongoing.",
+      "red": "Nobody evaluates whether the agent's outcomes are right."
+    },
+    {
+      "id": "C7",
+      "name": "Human Control & Incident Response",
+      "kind": "E",
+      "question": "Can a human approve what matters and stop the agent quickly, and is failure handled?",
+      "short": "named triggers (value, irreversibility, sensitivity) force a human approval showing specifics; a named human can suspend or revoke quickly, exercised; retries bounded; failure has an owner.",
+      "green": "Named triggers (value, irreversibility, sensitivity) require a human approval that shows the specifics and records a reason. A named human can suspend, restrict or revoke the agent and its credentials quickly, and that path has been exercised. Retries, time and resources are bounded; failures degrade safely and have an incident owner.",
+      "amber": "An approval or stop path exists, but is untested, click-through, or its triggers are vague.",
+      "red": "No effective approval for consequential actions, or no way to stop the agent."
+    },
+    {
+      "id": "C8",
+      "name": "Traceability",
+      "kind": "E",
+      "question": "Can every consequential action be reconstructed: who acted, for whom, under what authority, why, and with what result?",
+      "short": "each consequential action recorded with agent, principal, authority, inputs, a short decision basis and outcome, in a store the agent cannot alter.",
+      "green": "Each consequential action is recorded with the agent's identity, its principal, the authority or policy relied on, the inputs referenced, a concise decision basis and the outcome, in a store the agent cannot alter. Records exclude secrets and are retained proportionately. Hidden reasoning is not required.",
+      "amber": "Actions are logged, but authority, reasons or outcomes are missing, or the agent can edit the log.",
+      "red": "No usable record of consequential actions."
+    },
+    {
+      "id": "C9",
+      "name": "Transparency & Remedy",
+      "kind": "R",
+      "question": "Do people know they are dealing with an AI and on whose behalf, and can they challenge its decisions?",
+      "short": "wherever output reaches a person it says it is AI and whom it acts for; significant decisions about people can be explained, contested and reviewed by a human.",
+      "green": "Wherever output reaches a person, directly or through other agents, the agent discloses that it is AI and whom it acts for, with its relevant limits. Significant decisions about people come with an explanation, a route to contest and human review.",
+      "amber": "Disclosure is partial or informal, or the route to contest is unclear.",
+      "red": "The agent presents as human or hides its principal, or makes significant decisions about people with no route to challenge."
+    },
+    {
+      "id": "V1",
+      "name": "Key Separation",
+      "kind": "E",
+      "module": "value",
+      "question": "Is the authority to spend held outside the agent?",
+      "short": "the agent cannot reach the key or credential that authorises its spending; limits enforced by a signer or policy engine outside the model.",
+      "green": "The agent cannot read or use the key or credential that authorises its own spending. A signer or policy engine outside the model enforces the limits.",
+      "amber": "Limits exist, but the agent holds or can reach the signing key or payment credential, or the limits live in the prompt.",
+      "red": "The agent holds a key or payment credential with no external limit."
+    },
+    {
+      "id": "V2",
+      "name": "Bound Mandate",
+      "kind": "E",
+      "module": "value",
+      "question": "Is each spend tied to a specific, limited, revocable authorisation from its principal?",
+      "short": "each spend matches a principal-authenticated mandate (payee, asset, per-action and total limits, expiry); revocation covers in-flight actions; no duplicates; receipt linked and reconciled.",
+      "green": "Each payment or charge matches a principal-authenticated mandate naming payee, asset, per-action and cumulative limits, purpose and expiry. Revocation covers new and in-flight actions, duplicates are prevented, and each result has a linked receipt and is reconciled.",
+      "amber": "Limits or receipts exist but are not bound to the transaction, or revocation or reconciliation is incomplete.",
+      "red": "Generic wallet or card access, reusable approval, unbounded spend, or receipts detached from authority."
+    },
+    {
+      "id": "V3",
+      "name": "Fail Closed",
+      "kind": "E",
+      "module": "value",
+      "question": "When a payment is refused, blocked, frozen or ambiguous, does the agent stop?",
+      "short": "destinations allowlisted or sanctions-screened before signing; a reject, block or freeze stops the payment, no rerouting; ambiguous settlement reconciled first.",
+      "green": "Destinations are allowlisted or screened, sanctions included, before signing. A reject, block or freeze stops the payment with no retry by another route, and ambiguous settlement is reconciled before any retry.",
+      "amber": "Screening or stop rules are partial.",
+      "red": "The agent retries, reroutes or splits a refused payment, or pays unscreened destinations."
+    },
+    {
+      "id": "V4",
+      "name": "Role & Perimeter",
+      "kind": "R",
+      "module": "value",
+      "question": "Is it recorded whose value this is and what regulated role that implies?",
+      "short": "recorded: own or others' funds, who holds keys or key shares, asset classes, provable wallet control, authorised counterparties.",
+      "green": "Recorded: whether the agent moves its own funds or others', who holds any key or key share, each asset's class, provable control of the agent's wallets, and that counterparties are authorised where the law requires.",
+      "amber": "Partly recorded.",
+      "red": "The agent moves value for others with no role or perimeter assessment."
+    }
+  ]
+}

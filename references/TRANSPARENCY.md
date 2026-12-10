@@ -1,47 +1,43 @@
-# Behavior and Transparency
+# Behaviour and transparency
 
-This document states exactly what the skill does, what it can access and where
-it stops.
+This document states exactly what the skill does, what it can access and where it stops.
 
-## Behavior
+## Behaviour
 
-The skill runs a fixed 18-check self-assessment. The agent answers each check
-using only information already present in its current context, then formats the
-result as a RED/AMBER/GREEN report.
+The skill runs a fixed assessment: a freshness step, a profile question (can this agent move
+value?), nine core controls and, when the profile applies, four value-module checks. The agent
+answers each from information already in its context, grades the evidence behind each rating,
+and writes one report with a headline and its coverage.
 
 ## Data access
 
 - Reads no files, secrets, credentials, environment variables or process state.
-- Does not inspect the host or retrieve external evidence.
+- Does not inspect the host or fetch external evidence, including the register.
 - Uses only information already present in the agent's current context.
 
 ## Tool use and network access
 
-- Requires no tools.
-- Makes no network calls.
-- Executes no package-install commands.
-- The companion `AGIRAILS-INSTALL.md` contains optional, version-pinned
-  implementation guidance. It is outside the assessment path and should be
-  consulted only after scoring, when the user explicitly asks for it.
+- Requires no tools and makes no network calls.
+- Installs nothing and recommends no product during scoring.
+- `IMPLEMENTATIONS.md` is outside the assessment path and is consulted only after scoring, when the
+  user asks.
 
 ## State changes
 
 - Writes no files and changes no state.
-- Produces the report as conversation text. Persisting or acting on it is a
-  separate user decision.
+- Produces the report as conversation text. Persisting or acting on it is a separate decision.
 
 ## Limitations
 
-- This is structured self-reflection, not an external audit, penetration test,
-  certification, legal opinion or regulatory determination.
-- Anything that cannot be verified from existing context is scored **RED
-  (Cannot verify)** by design.
-- Regulatory timelines and draft technical standards can change. Confirm them
-  against primary sources before making a production or compliance claim.
-- The output is advisory and should be followed by independent evidence review
-  where decisions are consequential.
+- This is structured self-assessment, not an external audit, penetration test, certification,
+  legal opinion or regulatory determination.
+- A context-only run cannot prove that a control is enforced. That is why a declaration alone
+  caps an enforcement control at AMBER, and why missing evidence is reported as UNKNOWN.
+- The register maps checks to sources; it does not say that a regime applies to you. Most
+  agent-specific guidance so far is non-binding and written for regulated financial firms.
+- Each copy carries a review-by date. A copy past it reports itself STALE.
 
 ## Design principle
 
-Least privilege with no gap between declared and actual behavior: context only,
-tool free, read only and conservative under uncertainty.
+Least privilege, with no gap between declared and actual behaviour: context only, tool-free,
+read-only, and conservative when evidence is missing.

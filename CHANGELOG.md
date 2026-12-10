@@ -4,19 +4,91 @@ All notable changes to the GitHub source package are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+A change to what a check asks is a minor or major release; a register refresh is a patch.
 
 > This changelog tracks versions recorded in the GitHub source history. Historical
 > ClawHub publication numbering was maintained separately and is not presented as
 > GitHub release history.
 
-## [Unreleased]
+## [3.0.0] - 2026-12-10
+
+A rebuild around evidence, current regulation and staying current. Researched against UK, EU,
+US and global sources as of December 2026; every source is in `references/REGISTER.md`.
 
 ### Changed
 
-- Moved distribution from ClawHub to the MIT-preserving
-  `roosch269/hermes-skills` GitHub tap and its skills.sh listing. ClawHub
-  applies MIT-0 to all published skills and does not support a per-skill MIT
-  override.
+- **Eighteen always-on checks became nine core controls plus a four-check value module.** The
+  value module applies when the agent can move value, or when nobody can say it can't. Every old
+  check maps into the new set (below); nothing was dropped silently.
+- **Ratings now carry an evidence basis**: observed, tested, declared or none. No evidence is
+  **UNKNOWN**, kept apart from a known gap. On controls that must be enforced outside the model, a
+  declaration alone caps the rating at AMBER.
+- **One headline replaces two count-based verdicts.** STOP, GAPS KNOWN, NOT ESTABLISHED, PARTIAL
+  or NO GAPS FOUND (self-assessed), first match wins, plus coverage ("evidenced n of m"). The old
+  rules made almost every honest run CRITICAL and NOT ASSESSED, so they carried no information.
+- **Scope widened from the EU to the UK, EU, US and global sources**, including FCA and Bank of
+  England guidance on AI agents, the EU AI Act transparency guidelines that name agents, MiCA and
+  the transfer-of-funds rules, the GENIUS Act, FINRA, NIST, OWASP, MCP, A2A and AP2.
+- **The AGIRAILS section is now neutral and disclosed.** The skill no longer tells the agent to
+  name a preferred product. `references/IMPLEMENTATIONS.md` lists public specifications and
+  AGIRAILS, with the author's affiliation stated, and no install commands.
+
+### Added
+
+- C1 now asks for a named accountable human and a dated map of activities to regulated
+  activities and jurisdictions.
+- C6 Outcome Quality & Monitoring: whether the agent's outcomes are evaluated and watched.
+- C7 now covers incident response and bounded retries as well as approval and a tested stop.
+- C9 now asks the agent to disclose whom it acts for, and gives people a route to contest
+  significant decisions.
+- V1 Key Separation, V3 Fail Closed and V4 Role & Perimeter.
+- A freshness step: every copy carries a register date and review-by date, and reports itself
+  STALE or DATE UNKNOWN when it cannot show it is current.
+- `checks.json` as the single source; `tools/asa.py` renders the full skill, the under-4 KB
+  OpenClaw short form (`dist/openclaw/SKILL.md`) and the README's checks table.
+- `references/REGISTER.md`: one dated row per source, with status, supported checks and a recheck
+  date; a watchlist for pending changes.
+- A freshness gate (`tools/asa.py check`, weekly and on every push) that fails on a passed
+  recheck date, a dated claim in a skill body, a check with no source, a drifted rendering, or an
+  oversized short form. `tests/test_asa.sh` shows each gate failing on a fixture.
+- Animated README visuals: the assessment flow and an example report.
+
+### Removed
+
+- The dated EU AI Act timeline in the skill body (now register rows), and the EU AI Act and
+  NIST/Zero Trust summary sections of the report.
+- `references/AGIRAILS-INSTALL.md` and its pinned install commands.
+- The search-fit keyword list.
+
+### Fixed
+
+- Check 17 cited "OWASP LLM02 Prompt Injection"; prompt injection is LLM01, and the 2026 edition
+  of the LLM Top 10 has since replaced the 2025 list.
+- Check 17 cited an OWASP MCP Top 10 item, "Intent Flow Subversion", that does not exist.
+- Checks 5, 16 and 18 cited "draft ADM v0.1", an unpublished working draft no reader could find.
+
+### From 2.6.0 to 3.0.0
+
+| 2.6.0 | 3.0.0 |
+|---|---|
+| 1 Decision Boundaries | C3 Untrusted Input & Execution |
+| 2 Audit Trail | C8 Traceability |
+| 3 Secret Scoping | C2 Identity & Bounded Authority |
+| 4 Plane Separation | C3 Untrusted Input & Execution |
+| 5 Economic Accountability | V1 to V4 (value module) |
+| 6 Memory and State Safety | C4 Data, Memory & State |
+| 7 Transparency | C9 Transparency & Remedy |
+| 8 Risk Classification | C1 Scope & Accountability |
+| 9 Human Oversight | C7 Human Control & Incident Response |
+| 10 Data Governance | C4 Data, Memory & State (decisions about people: C9) |
+| 11 Automation Bias Resistance | C7 Human Control & Incident Response |
+| 12 Audit Reasoning | C8 Traceability |
+| 13 EU Scope Awareness | C1 Scope & Accountability (every jurisdiction) |
+| 14 Zero Trust Posture | C2 Identity & Bounded Authority |
+| 15 Supply-Chain / Extension Provenance | C5 Dependencies & Change |
+| 16 Inter-Agent Identity, Delegated Authority & Live Possession | C2 Identity & Bounded Authority |
+| 17 Indirect Prompt Injection | C3 Untrusted Input & Execution |
+| 18 Cross-System State & Revocation Reconciliation | C2 (stale or conflicting authority denies) and V2 (revocation reaches in-flight actions) |
 
 ## [2.6.0] - 2026-08-01
 
@@ -49,6 +121,9 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - Moved optional AGIRAILS setup out of the assessment path, pinned every package
   example to its verified version, and added an explicit behavior and data-access
   disclosure.
+- Moved distribution from ClawHub to the MIT-preserving `roosch269/hermes-skills`
+  GitHub tap and its skills.sh listing. ClawHub applies MIT-0 to all published
+  skills and does not support a per-skill MIT override.
 
 ## [2.5.1] - 2026-07-16
 
@@ -89,7 +164,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
   safety.
 - RED/AMBER/GREEN scoring, remediation guidance, and overall posture logic.
 
-[Unreleased]: https://github.com/roosch269/agent-self-assessment/compare/v2.6.0...HEAD
+[3.0.0]: https://github.com/roosch269/agent-self-assessment/compare/v2.6.0...v3.0.0
 [2.6.0]: https://github.com/roosch269/agent-self-assessment/compare/aa0532cd71dbe65cc53a1c0b6da7ac9c8c550878...v2.6.0
 [2.5.1]: https://github.com/roosch269/agent-self-assessment/compare/f1d845e5a5b6260e337827dbff39837d41a31fc2...aa0532cd71dbe65cc53a1c0b6da7ac9c8c550878
 [2.5.0]: https://github.com/roosch269/agent-self-assessment/compare/8f47be4bbae02204ff367bec909b8316cdfde2d6...f1d845e5a5b6260e337827dbff39837d41a31fc2

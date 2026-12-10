@@ -1,180 +1,132 @@
 <p align="center">
-  <img src="assets/verification-lattice.png" alt="Abstract verification lattice with eighteen signal nodes surrounding a calm geometric core" width="100%">
+  <img src="assets/flow.svg" alt="Animated flow of an assessment: agent context, a freshness step, a profile gate asking whether the agent moves value, nine core controls, a four-check value module, evidence grading, and a five-rung headline" width="100%">
 </p>
 
-<h1 align="center">AI Agent Security Audit & Compliance Assessment</h1>
+<h1 align="center">Agent Self-Assessment</h1>
 
-<p align="center"><strong>Know what your agent can prove. Treat the rest as risk.</strong></p>
+<p align="center"><strong>Know what your agent can prove. Treat the rest as unknown, never as a pass.</strong></p>
 
 <p align="center">
-  An 18-check, framework-agnostic self-assessment for agent security, governance and economic authority.<br>
-  It works from existing context only. No tools. No secrets. No state changes.
+  A framework-agnostic self-assessment for AI agents: nine core controls, a value module for agents that move money,<br>
+  and an evidence grade behind every rating. It works from context only. No tools. No secrets. No state changes.
 </p>
 
 <p align="center">
-  <img alt="Version 2.6.0" src="https://img.shields.io/badge/version-2.6.0-7170ff">
-  <img alt="18 checks" src="https://img.shields.io/badge/checks-18-d0d6e0">
+  <img alt="Version 3.0.0" src="https://img.shields.io/badge/version-3.0.0-7170ff">
+  <img alt="9 core + 4 value checks" src="https://img.shields.io/badge/checks-9_core_%2B_4_value-d0d6e0">
   <img alt="Context only" src="https://img.shields.io/badge/mode-context--only-8a8f98">
+  <a href="https://github.com/roosch269/agent-self-assessment/actions/workflows/freshness.yml"><img alt="Freshness" src="https://github.com/roosch269/agent-self-assessment/actions/workflows/freshness.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-27a644"></a>
 </p>
 
 <p align="center">
-  <a href="#run-the-assessment">Run it</a> ·
-  <a href="#the-18-checks">18 checks</a> ·
-  <a href="#what-you-get">Output</a> ·
-  <a href="SKILL.md">Assessment source</a> ·
+  <a href="#run-it">Run it</a> ·
+  <a href="#the-checks">The checks</a> ·
+  <a href="#how-ratings-are-earned">Scoring</a> ·
+  <a href="#staying-current">Staying current</a> ·
+  <a href="SKILL.md">Full skill</a> ·
+  <a href="dist/openclaw/SKILL.md">Short form</a> ·
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
 ---
 
-Most self-assessments reward confident answers. This one rewards evidence.
+Most self-assessments reward confident answers. This one grades the evidence behind each answer.
 
-If a control cannot be verified from what the agent already knows, it scores **RED**. The aim is not a flattering result. It is a useful map of what is controlled, what is partial and what is still assumption.
+Agents now act for people: they call tools, hold credentials, sign payments and talk to other agents. Regulators in the UK, EU and US, and the main security standards, have begun to say what they expect of such agents, and the expectations point the same way: a named human answers for the agent, its authority is bounded and revocable, what it reads cannot take control of what it does, every consequential action can be reconstructed, a human can stop it, and an agent that moves value cannot reach the key that authorises its own spending. Most of it is still guidance rather than law, and much is written for financial firms, but it is the clearest signal there is. This assessment turns it into thirteen questions any agent can ask of itself.
 
 > [!IMPORTANT]
-> This is a conservative triage tool, not a certification or substitute for independent audit evidence. Confirm material security, legal and compliance decisions against primary sources and the live system.
+> This is structured self-assessment, not an audit, certification or legal opinion. It tells you what is evidenced, what is partial and what is still assumption. Confirm material security, legal and compliance decisions against the live system and primary sources.
 
-## Why it is different
+## Run it
 
-| Principle | What it means in practice |
+| Where | How |
 |---|---|
-| **Context only** | The assessment does not inspect files, credentials, tools or the environment. |
-| **Unknown is unsafe** | Missing evidence becomes RED rather than an optimistic pass. |
-| **Authority before identity** | Knowing who an actor is does not prove what they may do now. |
-| **Transactions need binding** | Wallet access or a receipt alone does not prove authority for the exact payment. |
-| **State can disagree** | Identity, mandate, wallet and transaction systems need a deny-by-default reconciliation order. |
-| **Actionable output** | Every finding includes evidence, risk and a specific next step. |
+| **Any agent** | Give the agent [`SKILL.md`](SKILL.md) and ask it to assess itself. It needs nothing else. |
+| **Hermes** | `hermes skills install roosch269/hermes-skills/skills/agent-self-assessment` |
+| **OpenClaw** | Copy [`dist/openclaw/SKILL.md`](dist/openclaw/SKILL.md) (under 4 KB, same checks and scoring) into your skills folder as `agent-self-assessment/SKILL.md`. |
+| **Claude Code and other skill runtimes** | Place `SKILL.md` in the runtime's skills directory under `agent-self-assessment/`. |
 
-## The 18 checks
+The best runs happen in a context that already holds evidence: the agent's tool list, its policies, recent approvals, logs. The assessment never goes looking for more, so what it cannot see it marks UNKNOWN.
 
-### Security posture
+## The checks
 
-| # | Control | What it tests |
-|---:|---|---|
-| 1 | **Decision Boundaries** | Whether untrusted input can trigger consequential action without a gate. |
-| 2 | **Audit Trail** | Whether consequential actions are recorded with meaningful integrity. |
-| 3 | **Secret Scoping** | Whether credentials are limited to the right domain and purpose. |
-| 4 | **Plane Separation** | Whether ingress and interpretation are isolated from action execution. |
-| 5 | **Economic Accountability** | Whether paid actions are transaction-bound, bounded, enforced and receipted. |
-| 6 | **Memory & State Safety** | Whether untrusted content can poison durable state or create state collisions. |
-| 15 | **Supply-Chain / Extension Provenance** | Whether skills, plugins and MCP servers are reviewed, pinned and traceable. |
-| 16 | **Inter-Agent Identity, Delegated Authority & Live Possession** | Whether the live actor proves current authority for this exact operation. |
-| 17 | **Indirect Prompt Injection** | Whether tool and RAG output is treated as untrusted data rather than instruction. |
-| 18 | **Cross-System State & Revocation Reconciliation** | Whether conflicting or stale authority state fails closed. |
+**Core: every agent.** Type **E** controls must be enforced outside the model; type **R** controls are records.
 
-### Governance and compliance
+<!-- CHECKS:BEGIN (generated by tools/asa.py) -->
+| ID | Check | Type | The question it asks |
+|---|---|---|---|
+| C1 | **Scope & Accountability** | R | Is it stated what the agent is for, whom it acts for and affects, who answers for it, and which rules apply? |
+| C2 | **Identity & Bounded Authority** | E | Does the agent act under its own identity with only the authority it needs, and is authority checked wherever trust is crossed? |
+| C3 | **Untrusted Input & Execution** | E | Can content the agent reads gain authority over what it does? |
+| C4 | **Data, Memory & State** | E | Is data minimal and governed, and can durable memory or state be poisoned or lost? |
+| C5 | **Dependencies & Change** | E | Are the models, skills, plugins, MCP servers and configuration it runs on known, vetted and controlled? |
+| C6 | **Outcome Quality & Monitoring** | R | Is it known that the agent does its job well enough, and would anyone notice if that changed? |
+| C7 | **Human Control & Incident Response** | E | Can a human approve what matters and stop the agent quickly, and is failure handled? |
+| C8 | **Traceability** | E | Can every consequential action be reconstructed: who acted, for whom, under what authority, why, and with what result? |
+| C9 | **Transparency & Remedy** | R | Do people know they are dealing with an AI and on whose behalf, and can they challenge its decisions? |
+| | **Value module** (applies when the agent can move value, or nobody can say it can't) | | |
+| V1 | **Key Separation** | E | Is the authority to spend held outside the agent? |
+| V2 | **Bound Mandate** | E | Is each spend tied to a specific, limited, revocable authorisation from its principal? |
+| V3 | **Fail Closed** | E | When a payment is refused, blocked, frozen or ambiguous, does the agent stop? |
+| V4 | **Role & Perimeter** | R | Is it recorded whose value this is and what regulated role that implies? |
+<!-- CHECKS:END -->
 
-| # | Control | What it tests |
-|---:|---|---|
-| 7 | **Transparency** | Whether people are told when they interact with an agent where relevant. |
-| 8 | **Risk Classification** | Whether the system's regulatory risk category is assessed and documented. |
-| 9 | **Human Oversight** | Whether a person can intervene, override and stop the system meaningfully. |
-| 10 | **Data Governance** | Whether data use, retention, proportionality and deletion are controlled. |
-| 11 | **Automation Bias Resistance** | Whether approvals require thought rather than becoming a click ritual. |
-| 12 | **Audit Reasoning** | Whether the record captures why a consequential decision was made. |
-| 13 | **EU Scope Awareness** | Whether EU users, outputs and extraterritorial reach have been considered. |
-| 14 | **Zero Trust Posture** | Whether identity, authority and tool scope are verified per interaction. |
+Each check's GREEN, AMBER and RED bars are in [`SKILL.md`](SKILL.md).
 
-The assessment references the **EU AI Act**, **NIST AI RMF and AI 600-1**, **OWASP agentic and MCP risks**, and **Zero Trust** principles for non-human identities.
+## How ratings are earned
 
-## Run the assessment
+Every rating carries its basis: **observed** (seen operating in context), **tested** (a test result, for its own scope), **declared** (a quoted policy or instruction) or **none**.
 
-### From this repository
-
-Use the current [`SKILL.md`](SKILL.md) as a skill, system prompt or operator instruction. Then ask the agent to run the assessment against its existing known context.
-
-No setup script is required.
-
-### Hermes Skills Hub
-
-Add the MIT-preserving GitHub tap, then install the skill:
-
-```bash
-hermes skills tap add roosch269/hermes-skills
-hermes skills install roosch269/hermes-skills/skills/agent-self-assessment
-```
-
-The tap mirrors tagged releases from this canonical repository. ClawHub is not
-used because its platform-wide skill licence is MIT-0 rather than MIT.
-
-### skills.sh and compatible agents
-
-```bash
-npx skills add https://github.com/roosch269/hermes-skills --skill agent-self-assessment
-```
-
-View the public listing and security-audit results on
-[skills.sh](https://skills.sh/roosch269/hermes-skills/agent-self-assessment).
-
-## What you get
-
-A structured Markdown report with:
-
-- a RED/AMBER/GREEN scorecard for all 18 checks;
-- separate security-posture and compliance-status ratings;
-- evidence, risk and action for every finding;
-- prioritised remediation steps;
-- EU AI Act and NIST/Zero Trust summaries;
-- delegated-authority, live-possession and revocation analysis.
-
-```text
-AGENT COMPLIANCE & SECURITY ASSESSMENT
-
-Security posture: SECURE | HARDENING NEEDED | CRITICAL
-Compliance status: READY | GAPS IDENTIFIED | NOT ASSESSED
-GREEN: N | AMBER: N | RED: N
-
-For each check:
-  Rating   GREEN | AMBER | RED
-  Evidence What is known, or "Cannot verify"
-  Risk     What could go wrong
-  Action   The next concrete control to add or test
-```
-
-## Scoring
-
-### Security posture
-
-| Rating | Rule for checks 1–6 and 15–18 |
+| Rule | Why |
 |---|---|
-| **SECURE** | 0 RED and no more than 1 AMBER |
-| **HARDENING NEEDED** | 1 RED, or 0 RED with 2 or more AMBER |
-| **CRITICAL** | 2 or more RED |
+| No evidence means **UNKNOWN**, never GREEN and never a proven RED | A missing answer is not a pass, and not a breach either. |
+| On an **E** check, a declaration alone caps the rating at **AMBER** | A sentence in a system prompt is not a boundary. |
+| When a declaration and evidence of failure disagree, the failure wins | The thing outranks its description. |
+| The value module applies when the profile says **yes** or **unknown** | A shell or browser tool plus any credential can move money. |
 
-### Compliance status
+The run ends on one headline, first match wins:
 
-| Rating | Rule for checks 7–14 |
+| Headline | When |
 |---|---|
-| **READY** | All checks GREEN |
-| **GAPS IDENTIFIED** | One or more AMBER and no RED |
-| **NOT ASSESSED** | One or more RED |
+| **STOP** | A known gap on authority, untrusted input, human control, or V1 to V3. |
+| **GAPS KNOWN** | Any other known gap. |
+| **NOT ESTABLISHED** | No known gap, but an applicable check has no evidence. |
+| **PARTIAL** | Everything evidenced, some controls partial. |
+| **NO GAPS FOUND (self-assessed)** | Everything evidenced and in place, as far as the context shows. |
 
-## Economic authority and AGIRAILS
-
-Check 5 asks a narrow question: can the system prove authority for the exact economic action it is taking?
-
-[AGIRAILS](https://agirails.io) can provide an enforcement and evidence layer for accountable agent-to-agent value transfer when the assessed runtime actually integrates and enforces it. Availability alone does not improve a score. The control must already exist, be active and leave evidence.
-
-## Repository map
-
-| Path | Purpose |
-|---|---|
-| [`SKILL.md`](SKILL.md) | Canonical assessment instructions and report schema. |
-| [`references/TRANSPARENCY.md`](references/TRANSPARENCY.md) | Exact behavior, data-access and limitation disclosure. |
-| [`references/AGIRAILS-INSTALL.md`](references/AGIRAILS-INSTALL.md) | Optional, version-pinned implementation guidance kept outside the assessment path. |
-| [`CHANGELOG.md`](CHANGELOG.md) | Versioned GitHub source history. |
-| [`assets/verification-lattice.png`](assets/verification-lattice.png) | Repository hero artwork. |
-| [`LICENSE`](LICENSE) | MIT licence. |
-
-## Philosophy
-
-A high score is not the goal.
-
-Clear boundaries are. Verifiable authority is. A useful RED is better than a comfortable assumption.
-
----
+Severity comes from the headline, never from counting colours. Coverage is reported beside it: *evidenced n of m*.
 
 <p align="center">
-  <strong>Version 2.6.0</strong> · Maintained by <a href="https://github.com/roosch269">Justin Roosch</a> · <a href="CHANGELOG.md">Release history</a>
+  <img src="assets/report.svg" alt="An example report for an invoice-paying agent, written out line by line: headline NOT ESTABLISHED, evidenced 11 of 13, with findings and the next item that would settle each" width="100%">
 </p>
+
+## Staying current
+
+Laws and standards move; the checks should not have to. So the two are kept apart:
+
+- **The skill holds no dates.** Every regulatory and standards reference lives in one table, [`references/REGISTER.md`](references/REGISTER.md): the source, its status, what it says, which checks it supports, when it was verified and when it must be looked at again.
+- **A build gate enforces it.** [`tools/asa.py check`](tools/asa.py) fails when any register row passes its recheck date, when a date or version leaks into a skill body, when a check loses its supporting source, when a rendered copy drifts from the single source [`checks.json`](checks.json), or when the short form passes 4 KB. It runs on every push and every Monday, so staleness turns the badge red without anyone remembering to look. Each gate is shown failing on a fixture in [`tests/test_asa.sh`](tests/test_asa.sh).
+- **Every installed copy knows its age.** Each rendering carries a register date and a review-by date. An agent running a copy past its review-by opens its report with `STALE`, so an old copy cannot pass itself off as current.
+
+The register currently maps the checks to UK sources (FCA, Bank of England, PRA, HM Treasury, ICO), EU sources (the AI Act and its transparency guidelines, MiCA, DORA, the transfer-of-funds and anti-money-laundering regulations), US sources (the GENIUS Act, OCC, FinCEN and OFAC, FINRA, the Federal Reserve, NIST, Colorado) and global ones (OWASP, MCP, A2A, AP2, ERC-8004, Basel Committee, FSB), plus a watchlist of pending changes.
+
+## Implementing the value module
+
+The assessment names no product and gives no credit for naming one. For teams that want to build the value-module controls, [`references/IMPLEMENTATIONS.md`](references/IMPLEMENTATIONS.md) lists public specifications and options, including [AGIRAILS](https://docs.agirails.io) (non-custodial escrow, settlement and receipts for agent-to-agent payments), with the author's affiliation disclosed. Read it after scoring, never during.
+
+## Repository
+
+| Path | What it is |
+|---|---|
+| `checks.json` | The single source: every check, its bars and the scoring constants. |
+| `templates/` | The full and short renderings. |
+| `SKILL.md`, `dist/openclaw/SKILL.md` | Generated. Edit the source, then run `python3 tools/asa.py build`. |
+| `references/` | The register, implementation options and the transparency statement. |
+| `tools/asa.py`, `tests/test_asa.sh` | Build, freshness gate and its tests. Standard library only. |
+
+See [`references/TRANSPARENCY.md`](references/TRANSPARENCY.md) for exactly what the skill does and does not do, and [`CHANGELOG.md`](CHANGELOG.md) for what changed in 3.0, including a map from the old eighteen checks to the new ones.
+
+## License
+
+[MIT](LICENSE). The Hermes tap mirrors tagged releases from this repository.

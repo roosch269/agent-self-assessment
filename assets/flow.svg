@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-labelledby="t d">
+  <title id="t">How an Agent Self-Assessment run works</title>
+  <desc id="d">Animated flow: the agent's own context passes a freshness check and a profile gate that asks whether the agent can move value. Nine core controls are always rated; four value-module checks apply when the answer is yes or unknown. Each rating is graded by its evidence (observed, tested, declared or none) and the run ends on one headline: STOP, GAPS KNOWN, NOT ESTABLISHED, PARTIAL, or NO GAPS FOUND.</desc>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#0d0c1f"/>
+      <stop offset="1" stop-color="#04040a"/>
+    </radialGradient>
+    <filter id="glow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="3.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <path id="p-ab" d="M190 275 H240"/>
+    <path id="p-bd" d="M370 275 H408"/>
+    <path id="p-dc" d="M532 275 C 572 275, 566 176, 606 176"/>
+    <path id="p-dv" d="M470 337 C 470 412, 560 412, 640 412"/>
+    <path id="p-ce" d="M800 176 C 832 176, 828 250, 860 250"/>
+    <path id="p-ve" d="M900 412 C 932 412, 925 380, 925 347"/>
+    <path id="p-el" d="M990 275 H1030"/>
+    <animate id="loop" attributeName="x" from="0" to="0" dur="12s" begin="0s;loop.end"/>
+  </defs>
+  <style>
+    .lbl{font:600 15px ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#e9e8ff}
+    .sub{font:400 11.5px ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#9a9bb8}
+    .cap{font:600 11px ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#a8a6ff;letter-spacing:.14em}
+    .id{font:600 13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#e9e8ff}
+    .rung{font:700 12px ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;letter-spacing:.06em}
+    .box{fill:#0e0d22;stroke:#3b3a6b;stroke-width:1.2}
+    .edge{fill:none;stroke:#5d5ca8;stroke-width:1.6;stroke-dasharray:3 7;animation:flow 1.2s linear infinite}
+    .edge.no{stroke:#4a4a60;stroke-dasharray:2 8}
+    .pulse{fill:#fff;filter:url(#glow)}
+    @keyframes flow{to{stroke-dashoffset:-20}}
+
+    .tile{stroke-width:1.4;fill:#121128;stroke:#3b3a6b}
+    .G{animation:tG 12s infinite}
+    .A{animation:tA 12s infinite}
+    .U{animation:tU 12s infinite}
+    @keyframes tG{0%,24%{fill:#121128;stroke:#3b3a6b}30%,90%{fill:#123a22;stroke:#3fcf6a}100%{fill:#121128;stroke:#3b3a6b}}
+    @keyframes tA{0%,24%{fill:#121128;stroke:#3b3a6b}30%,90%{fill:#3a2c10;stroke:#f0b13e}100%{fill:#121128;stroke:#3b3a6b}}
+    @keyframes tU{0%,24%{fill:#121128;stroke:#3b3a6b;stroke-dasharray:none}30%,90%{fill:#16161f;stroke:#9a9bb8;stroke-dasharray:4 4}100%{fill:#121128;stroke:#3b3a6b;stroke-dasharray:none}}
+    .q{font:700 13px ui-monospace,SFMono-Regular,Menlo,monospace;fill:#9a9bb8;opacity:0;animation:qa 12s infinite}
+    @keyframes qa{0%,24%{opacity:0}30%,90%{opacity:1}100%{opacity:0}}
+
+    .chip{fill:#121128;stroke:#3b3a6b;stroke-width:1}
+    .c1{animation:chip 12s infinite;animation-delay:0s}
+    .c2{animation:chip 12s infinite;animation-delay:.25s}
+    .c3{animation:chip 12s infinite;animation-delay:.5s}
+    .c4{animation:chip 12s infinite;animation-delay:.75s}
+    @keyframes chip{0%,62%{stroke:#3b3a6b}66%,72%{stroke:#a8a6ff;fill:#1d1b44}78%,100%{stroke:#3b3a6b;fill:#121128}}
+
+    .r{stroke-width:1.2;fill:#100f22}
+    .r-hit{animation:hit 12s infinite}
+    @keyframes hit{0%,76%{fill:#100f22;stroke:#55557a}80%,96%{fill:#2a2a3c;stroke:#e9e8ff}100%{fill:#100f22;stroke:#55557a}}
+    .halo{fill:#a8a6ff;opacity:0;animation:halo 12s infinite}
+    @keyframes halo{0%,76%{opacity:0}82%{opacity:.5}96%{opacity:.25}100%{opacity:0}}
+    .cov{opacity:0;animation:cov 12s infinite}
+    @keyframes cov{0%,80%{opacity:0}84%,96%{opacity:1}100%{opacity:0}}
+    .diamond{fill:#0e0d22;stroke:#7170ff;stroke-width:1.4;animation:dia 12s infinite}
+    @keyframes dia{0%,10%{stroke:#3b3a6b}14%,22%{stroke:#a8a6ff}30%,100%{stroke:#3b3a6b}}
+
+    @media (prefers-reduced-motion: reduce){
+      .edge,.G,.A,.U,.q,.chip,.r-hit,.halo,.cov,.diamond,.c1,.c2,.c3,.c4{animation:none}
+      .G{fill:#123a22;stroke:#3fcf6a}.A{fill:#3a2c10;stroke:#f0b13e}.U{stroke:#9a9bb8;stroke-dasharray:4 4}
+      .q,.cov{opacity:1}.r-hit{fill:#2a2a3c;stroke:#e9e8ff}
+    }
+  </style>
+
+  <rect width="1200" height="560" rx="22" fill="url(#bg)"/>
+  <g opacity=".35" stroke="#2a2950" fill="none">
+    <circle cx="700" cy="275" r="250"/><circle cx="700" cy="275" r="330" stroke-dasharray="2 6"/>
+  </g>
+
+  <!-- edges -->
+  <use href="#p-ab" class="edge"/><use href="#p-bd" class="edge"/>
+  <use href="#p-dc" class="edge"/><use href="#p-dv" class="edge"/>
+  <use href="#p-ce" class="edge"/><use href="#p-ve" class="edge"/><use href="#p-el" class="edge"/>
+  <path class="edge no" d="M490 317 C 520 470, 600 500, 760 500 S 1000 470, 975 347"/>
+  <text class="sub" x="640" y="492">no: value module N/A, with the basis quoted</text>
+  <text class="sub" x="500" y="400">yes · unknown</text>
+
+  <!-- context -->
+  <rect class="box" x="40" y="215" width="150" height="120" rx="14"/>
+  <text class="cap" x="58" y="243">INPUT</text>
+  <text class="lbl" x="58" y="268">Agent context</text>
+  <text class="sub" x="58" y="290">tools, policies, logs</text>
+  <text class="sub" x="58" y="306">already in view</text>
+  <text class="sub" x="58" y="322">no tools · no secrets</text>
+
+  <!-- freshness -->
+  <rect class="box" x="240" y="235" width="130" height="80" rx="14"/>
+  <text class="cap" x="256" y="260">STEP 0</text>
+  <text class="lbl" x="256" y="283">Freshness</text>
+  <text class="sub" x="256" y="302">current · stale · unknown</text>
+
+  <!-- decision -->
+  <path class="diamond" d="M470 213 L532 275 L470 337 L408 275 Z"/>
+  <text class="lbl" x="470" y="272" text-anchor="middle">Moves</text>
+  <text class="lbl" x="470" y="290" text-anchor="middle">value?</text>
+  <text class="cap" x="470" y="200" text-anchor="middle">PROFILE</text>
+
+  <!-- core grid -->
+  <text class="cap" x="606" y="62">9 CORE CONTROLS · EVERY AGENT</text>
+  <g>
+    <rect class="tile G" x="606" y="78" width="56" height="56" rx="10" style="animation-delay:0s"/>
+    <rect class="tile A" x="674" y="78" width="56" height="56" rx="10" style="animation-delay:.18s"/>
+    <rect class="tile G" x="742" y="78" width="56" height="56" rx="10" style="animation-delay:.36s"/>
+    <rect class="tile G" x="606" y="146" width="56" height="56" rx="10" style="animation-delay:.54s"/>
+    <rect class="tile A" x="674" y="146" width="56" height="56" rx="10" style="animation-delay:.72s"/>
+    <rect class="tile U" x="742" y="146" width="56" height="56" rx="10" style="animation-delay:.9s"/>
+    <rect class="tile G" x="606" y="214" width="56" height="56" rx="10" style="animation-delay:1.08s"/>
+    <rect class="tile A" x="674" y="214" width="56" height="56" rx="10" style="animation-delay:1.26s"/>
+    <rect class="tile G" x="742" y="214" width="56" height="56" rx="10" style="animation-delay:1.44s"/>
+    <text class="id" x="634" y="111" text-anchor="middle">C1</text><text class="id" x="702" y="111" text-anchor="middle">C2</text><text class="id" x="770" y="111" text-anchor="middle">C3</text>
+    <text class="id" x="634" y="179" text-anchor="middle">C4</text><text class="id" x="702" y="179" text-anchor="middle">C5</text><text class="id" x="770" y="179" text-anchor="middle">C6</text>
+    <text class="id" x="634" y="247" text-anchor="middle">C7</text><text class="id" x="702" y="247" text-anchor="middle">C8</text><text class="id" x="770" y="247" text-anchor="middle">C9</text>
+  </g>
+  <text class="sub" x="606" y="290">scope · authority · untrusted input · data</text>
+  <text class="sub" x="606" y="305">dependencies · outcomes · human control</text>
+  <text class="sub" x="606" y="320">traceability · transparency</text>
+
+  <!-- value grid -->
+  <text class="cap" x="640" y="370">VALUE MODULE</text>
+  <rect class="tile G" x="640" y="384" width="56" height="56" rx="10" style="animation-delay:1.7s"/>
+  <rect class="tile A" x="708" y="384" width="56" height="56" rx="10" style="animation-delay:1.88s"/>
+  <rect class="tile G" x="776" y="384" width="56" height="56" rx="10" style="animation-delay:2.06s"/>
+  <rect class="tile U" x="844" y="384" width="56" height="56" rx="10" style="animation-delay:2.24s"/>
+  <text class="id" x="668" y="417" text-anchor="middle">V1</text><text class="id" x="736" y="417" text-anchor="middle">V2</text>
+  <text class="id" x="804" y="417" text-anchor="middle">V3</text><text class="id" x="872" y="417" text-anchor="middle">V4</text>
+  <text class="sub" x="640" y="462">key separation · bound mandate · fail closed · role</text>
+
+  <!-- evidence -->
+  <rect class="box" x="860" y="205" width="130" height="140" rx="14"/>
+  <text class="cap" x="876" y="229">EVIDENCE</text>
+  <rect class="chip c1" x="874" y="240" width="102" height="20" rx="10"/><text class="sub" x="925" y="254" text-anchor="middle">observed</text>
+  <rect class="chip c2" x="874" y="265" width="102" height="20" rx="10"/><text class="sub" x="925" y="279" text-anchor="middle">tested</text>
+  <rect class="chip c3" x="874" y="290" width="102" height="20" rx="10"/><text class="sub" x="925" y="304" text-anchor="middle">declared ≤ amber</text>
+  <rect class="chip c4" x="874" y="315" width="102" height="20" rx="10"/><text class="sub" x="925" y="329" text-anchor="middle">none = unknown</text>
+
+  <!-- headline ladder -->
+  <text class="cap" x="1030" y="133">HEADLINE</text>
+  <rect class="r" x="1030" y="146" width="140" height="34" rx="9" stroke="#d2453c"/><text class="rung" x="1100" y="168" text-anchor="middle" fill="#ff7a6e">STOP</text>
+  <rect class="r" x="1030" y="188" width="140" height="34" rx="9" stroke="#b5533a"/><text class="rung" x="1100" y="210" text-anchor="middle" fill="#f08f6a">GAPS KNOWN</text>
+  <rect class="halo" x="1022" y="222" width="156" height="50" rx="14" filter="url(#soft)"/>
+  <rect class="r r-hit" x="1030" y="230" width="140" height="34" rx="9" stroke="#55557a"/><text class="rung" x="1100" y="252" text-anchor="middle" fill="#e9e8ff">NOT ESTABLISHED</text>
+  <rect class="r" x="1030" y="272" width="140" height="34" rx="9" stroke="#9a7a2e"/><text class="rung" x="1100" y="294" text-anchor="middle" fill="#f0b13e">PARTIAL</text>
+  <rect class="r" x="1030" y="314" width="140" height="34" rx="9" stroke="#2f7d47"/><text class="rung" x="1100" y="336" text-anchor="middle" fill="#3fcf6a">NO GAPS FOUND</text>
+  <text class="sub" x="1100" y="364" text-anchor="middle">first match wins</text>
+  <g class="cov"><text class="sub" x="1100" y="392" text-anchor="middle" fill="#e9e8ff">evidenced 11 of 13</text></g>
+
+  <!-- pulses (SMIL, synced to a 12 s loop) -->
+  <circle class="pulse" r="4.5" opacity="0"><animateMotion dur="0.45s" begin="loop.begin+0.2s" fill="freeze"><mpath href="#p-ab"/></animateMotion><set attributeName="opacity" to="1" begin="loop.begin+0.2s" dur="0.45s"/></circle>
+  <circle class="pulse" r="4.5" opacity="0"><animateMotion dur="0.4s" begin="loop.begin+1.0s" fill="freeze"><mpath href="#p-bd"/></animateMotion><set attributeName="opacity" to="1" begin="loop.begin+1.0s" dur="0.4s"/></circle>
+  <circle class="pulse" r="4.5" opacity="0"><animateMotion dur="0.9s" begin="loop.begin+1.9s" fill="freeze"><mpath href="#p-dc"/></animateMotion><set attributeName="opacity" to="1" begin="loop.begin+1.9s" dur="0.9s"/></circle>
+  <circle class="pulse" r="4.5" opacity="0"><animateMotion dur="1.1s" begin="loop.begin+1.9s" fill="freeze"><mpath href="#p-dv"/></animateMotion><set attributeName="opacity" to="1" begin="loop.begin+1.9s" dur="1.1s"/></circle>
+  <circle class="pulse" r="4.5" opacity="0"><animateMotion dur="0.8s" begin="loop.begin+6.6s" fill="freeze"><mpath href="#p-ce"/></animateMotion><set attributeName="opacity" to="1" begin="loop.begin+6.6s" dur="0.8s"/></circle>
+  <circle class="pulse" r="4.5" opacity="0"><animateMotion dur="0.9s" begin="loop.begin+6.8s" fill="freeze"><mpath href="#p-ve"/></animateMotion><set attributeName="opacity" to="1" begin="loop.begin+6.8s" dur="0.9s"/></circle>
+  <circle class="pulse" r="4.5" opacity="0"><animateMotion dur="0.5s" begin="loop.begin+8.9s" fill="freeze"><mpath href="#p-el"/></animateMotion><set attributeName="opacity" to="1" begin="loop.begin+8.9s" dur="0.5s"/></circle>
+
+  <text class="sub" x="600" y="545" text-anchor="middle" fill="#7d7ea0">Unknown is never a pass · a statement is not a boundary · severity comes from the headline, never the count</text>
+</svg>
