@@ -10,7 +10,7 @@ A change to what a check asks is a minor or major release; a register refresh is
 > ClawHub publication numbering was maintained separately and is not presented as
 > GitHub release history.
 
-## [3.0.0] - 2026-12-10
+## [3.0.0] - 2026-12-11
 
 A rebuild around evidence, current regulation and staying current. Researched against UK, EU,
 US and global sources as of December 2026; every source is in `references/REGISTER.md`.
@@ -44,11 +44,12 @@ US and global sources as of December 2026; every source is in `references/REGIST
 - C9 now asks the agent to disclose whom it acts for, and gives people a route to contest
   significant decisions.
 - V1 Key Separation, V3 Fail Closed and V4 Role & Perimeter.
-- A freshness step: every copy carries a valid-through date (the earliest register recheck) and
+- A freshness step: every copy carries a valid-through date (the earliest recheck among supporting register rows) and
   reports itself STALE or DATE UNKNOWN when it cannot show it is current.
 - `checks.json` as the single source; `tools/asa.py` renders the full skill, the 5 KB OpenClaw
   short form (`dist/openclaw/SKILL.md`) and the README's checks table. Each check lists the terms
-  both forms must carry, so the short form cannot drop a requirement.
+  both forms must carry, so the short form cannot silently drop one. The check catches omissions,
+  not changes of meaning; wording edits still need a human read.
 - `references/REGISTER.md`: one dated row per source, with status, supported checks and a recheck
   date; a watchlist for pending changes.
 - A freshness gate (`tools/asa.py check`, daily and on every push) that fails on a passed

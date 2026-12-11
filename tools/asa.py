@@ -8,6 +8,7 @@ build renders SKILL.md, dist/openclaw/SKILL.md and README.md's checks table.
 check exits 1 on any RED, printing one line per failure:
   DRIFT     a rendered file differs from what the source renders
   PARITY    a check's required term is missing from its full GREEN bar or its short line
+            (an omission guard: term presence cannot prove equal meaning, so wording edits get a human read)
   BYTES     the short form is over its byte cap
   DATED     a dated or versioned claim sits in a skill body (dates live in the register)
   STALE     a register row is past its recheck date, or the core review date has passed
