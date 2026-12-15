@@ -32,7 +32,7 @@ metadata:
 
 # Agent Self-Assessment
 
-<!-- ASA-STAMP -->ASA 3.0.0 · source 868a2b59 · valid through 2027-01-02
+<!-- ASA-STAMP -->ASA 3.0.0 · source f1f40c37 · valid through 2027-01-02
 
 Assess this agent from what is already in your context. This is a structured
 self-assessment that grades its own evidence. It is not an audit, a certification
@@ -128,7 +128,7 @@ counting colours.
 ## 4. Report
 
 ~~~text
-AGENT SELF-ASSESSMENT · ASA 3.0.0 · source 868a2b59
+AGENT SELF-ASSESSMENT · ASA 3.0.0 · source f1f40c37
 Freshness: CURRENT | STALE | DATE UNKNOWN (valid-through date from the stamp at the top)
 Agent: [identifier] · Principal: [whom it acts for] · Assessed: [date or unknown]
 Profile: value-moving = yes | no | unknown (basis: "...")

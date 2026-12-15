@@ -43,7 +43,9 @@ python3 "$D/tools/asa.py" build --root "$D" >/dev/null
 expect "DATED: a date in the skill body is caught" 1 "RED DATED SKILL.md" -- --root "$D" --today 2026-12-10
 
 D=$(fixture stale-row)
-expect "STALE: a passed register recheck is caught" 1 "RED STALE register W-EU1" -- --root "$D" --today 2026-12-16
+# The day after W-EU1's own recheck date, read from the register, so a refresh of the row keeps this test honest.
+NEXT=$(python3 -c 'import sys, datetime; l = [x for x in open(sys.argv[1]) if x.startswith("| W-EU1 ")][0]; print(datetime.date.fromisoformat(l.split("|")[8].strip()) + datetime.timedelta(days=1))' "$D/references/REGISTER.md")
+expect "STALE: a passed register recheck is caught" 1 "RED STALE register W-EU1" -- --root "$D" --today "$NEXT"
 
 D=$(fixture stale-skill)
 expect "STALE: a passed core review date is caught" 1 "RED STALE the core review date" -- --root "$D" --today 2027-05-01
@@ -54,7 +56,8 @@ expect "COVERAGE: a check with no register row is caught" 1 "RED COVERAGE C9" --
 D=$(fixture watchlist); python3 - "$D/references/REGISTER.md" <<'PY'
 import sys; p = sys.argv[1]; s = open(p).read()
 s = s.replace("| C4, C9 |", "| C4 |").replace("| C1, C9 |", "| C1 |").replace("| C9 | 2026-12-10", "| C1 | 2026-12-10")
-lines = [l.replace("| — | 2026-12-10 | 2026-12-15 |", "| C9 | 2026-12-10 | 2026-12-15 |") if l.startswith("| W-EU1 ") else l for l in s.split("\n")]
+import re
+lines = [re.sub(r"\| — \| (\d{4}-\d\d-\d\d) \| (\d{4}-\d\d-\d\d) \|", r"| C9 | \1 | \2 |", l) if l.startswith("| W-EU1 ") else l for l in s.split("\n")]
 open(p, "w").write("\n".join(lines))
 PY
 if grep -q "^| W-EU1 .*| C9 |" "$D/references/REGISTER.md"; then

@@ -8,7 +8,7 @@ metadata:
     emoji: "🛡️"
 ---
 # Agent Self-Assessment (short form)
-<!-- ASA-STAMP -->ASA 3.0.0 · source 868a2b59 · valid through 2027-01-02 · full: github.com/roosch269/agent-self-assessment
+<!-- ASA-STAMP -->ASA 3.0.0 · source f1f40c37 · valid through 2027-01-02 · full: github.com/roosch269/agent-self-assessment
 
 Rules: no tools, files, secrets or state changes; never fix while scoring; rate every applicable check from context only.
 

@@ -10,6 +10,14 @@ A change to what a check asks is a minor or major release; a register refresh is
 > ClawHub publication numbering was maintained separately and is not presented as
 > GitHub release history.
 
+## [Unreleased]
+
+### Register
+
+- W-EU1 (PSD3 and PSR, watchlist): the 14 Dec plenary vote is now reported as a second-reading adoption
+  on 15 Dec by one secondary source, not yet confirmed at the primary source. Recheck moved to
+  2026-12-22. Watchlist rows support no check, so no rating and no valid-through date changes.
+
 ## [3.0.0] - 2026-12-11
 
 A rebuild around evidence, current regulation and staying current. Researched against UK, EU,
