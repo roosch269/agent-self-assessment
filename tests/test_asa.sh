@@ -50,13 +50,14 @@ expect "STALE: a passed register recheck is caught" 1 "RED STALE register W-EU1"
 D=$(fixture stale-skill)
 expect "STALE: a passed core review date is caught" 1 "RED STALE the core review date" -- --root "$D" --today 2027-05-01
 
-D=$(fixture coverage); sed -i.bak 's/| C9 | 2026-12-10/| C1 | 2026-12-10/; s/| C4, C9 |/| C4 |/; s/| C1, C9 |/| C1 |/' "$D/references/REGISTER.md"
+D=$(fixture coverage); sed -i.bak 's/| C9 | \(20[0-9][0-9]-\)/| C1 | \1/; s/| C4, C9 |/| C4 |/; s/| C1, C9 |/| C1 |/' "$D/references/REGISTER.md"
 expect "COVERAGE: a check with no register row is caught" 1 "RED COVERAGE C9" -- --root "$D" --today 2026-12-10
 
 D=$(fixture watchlist); python3 - "$D/references/REGISTER.md" <<'PY'
 import sys; p = sys.argv[1]; s = open(p).read()
-s = s.replace("| C4, C9 |", "| C4 |").replace("| C1, C9 |", "| C1 |").replace("| C9 | 2026-12-10", "| C1 | 2026-12-10")
+s = s.replace("| C4, C9 |", "| C4 |").replace("| C1, C9 |", "| C1 |")
 import re
+s = re.sub(r"\| C9 \| (\d{4}-)", r"| C1 | \1", s)
 lines = [re.sub(r"\| — \| (\d{4}-\d\d-\d\d) \| (\d{4}-\d\d-\d\d) \|", r"| C9 | \1 | \2 |", l) if l.startswith("| W-EU1 ") else l for l in s.split("\n")]
 open(p, "w").write("\n".join(lines))
 PY

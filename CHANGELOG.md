@@ -14,9 +14,19 @@ A change to what a check asks is a minor or major release; a register refresh is
 
 ### Register
 
-- W-EU1 (PSD3 and PSR, watchlist): the 14 Dec plenary vote is now reported as a second-reading adoption
-  on 15 Dec by one secondary source, not yet confirmed at the primary source. Recheck moved to
-  2026-12-22. Watchlist rows support no check, so no rating and no valid-through date changes.
+- W-EU1 (PSD3 and PSR, watchlist): Parliament's adoption on 15 Dec and signature on 16 Dec 2026 are
+  confirmed at the Legislative Observatory. Not yet found in the Official Journal. Recheck 2027-01-29.
+- R-US8 (Colorado SB 26-189): implementing rules filed, effective 14 Jan 2027; the federal challenge
+  was dismissed without prejudice on 18 Dec. The 1 Jan effective date is already recorded, so the
+  recheck moves to 2027-01-15, the day after the rules take effect. It is the earliest register
+  recheck, so the valid-through date of installed copies moves with it.
+- W-US1 (California ADMT regulations, watchlist): 1 Jan 2027 compliance date read in the final text.
+  Recheck 2027-01-15. No check, support or rating changes.
+
+### CI
+
+- The two COVERAGE fixtures no longer depend on a row's verification date, so a refresh cannot break them.
+- `actions/checkout` moves from v4 (Node.js 20, deprecated) to v7 (Node.js 24).
 
 ## [3.0.0] - 2026-12-11
 
