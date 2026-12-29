@@ -10,7 +10,9 @@ A change to what a check asks is a minor or major release; a register refresh is
 > ClawHub publication numbering was maintained separately and is not presented as
 > GitHub release history.
 
-## [Unreleased]
+## [3.0.1] - 2026-12-29
+
+A register refresh. No check, rating rule or skill instruction changes.
 
 ### Register
 
@@ -186,6 +188,7 @@ US and global sources as of December 2026; every source is in `references/REGIST
   safety.
 - RED/AMBER/GREEN scoring, remediation guidance, and overall posture logic.
 
+[3.0.1]: https://github.com/roosch269/agent-self-assessment/compare/v3.0.0...v3.0.1
 [3.0.0]: https://github.com/roosch269/agent-self-assessment/compare/v2.6.0...v3.0.0
 [2.6.0]: https://github.com/roosch269/agent-self-assessment/compare/aa0532cd71dbe65cc53a1c0b6da7ac9c8c550878...v2.6.0
 [2.5.1]: https://github.com/roosch269/agent-self-assessment/compare/f1d845e5a5b6260e337827dbff39837d41a31fc2...aa0532cd71dbe65cc53a1c0b6da7ac9c8c550878

@@ -1,6 +1,6 @@
 ---
 name: agent-self-assessment
-version: 3.0.0
+version: 3.0.1
 description: Context-only agent self-assessment. Nine core controls plus a value module; evidence-graded; unknowns kept apart from known gaps.
 license: MIT
 metadata:
@@ -8,7 +8,7 @@ metadata:
     emoji: "🛡️"
 ---
 # Agent Self-Assessment (short form)
-<!-- ASA-STAMP -->ASA 3.0.0 · source cac72695 · valid through 2027-01-15 · full: github.com/roosch269/agent-self-assessment
+<!-- ASA-STAMP -->ASA 3.0.1 · source 8f3310f8 · valid through 2027-01-15 · full: github.com/roosch269/agent-self-assessment
 
 Rules: no tools, files, secrets or state changes; never fix while scoring; rate every applicable check from context only.
 

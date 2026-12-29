@@ -36,7 +36,7 @@
   <text class="m dim" x="600" y="35" text-anchor="middle">example report (excerpt) · an invoice-paying agent</text>
 
   <g>
-    <text class="m ln l1" x="40" y="80"><tspan class="v">AGENT SELF-ASSESSMENT</tspan><tspan class="dim"> · ASA 3.0.0</tspan></text>
+    <text class="m ln l1" x="40" y="80"><tspan class="v">AGENT SELF-ASSESSMENT</tspan><tspan class="dim"> · ASA 3.0.1</tspan></text>
     <text class="m ln l2" x="40" y="106"><tspan class="dim">Freshness: </tspan><tspan class="g">CURRENT</tspan></text>
     <text class="m ln l3" x="40" y="132"><tspan class="dim">Agent: </tspan>invoice-bot<tspan class="dim"> · Principal: </tspan>finance team, Example Ltd</text>
     <text class="m ln l4" x="40" y="158"><tspan class="dim">Profile: </tspan>value-moving = yes<tspan class="dim"> (basis: "pay_invoice" in the tool list)</tspan></text>

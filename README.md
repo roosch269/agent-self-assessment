@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version 3.0.0" src="https://img.shields.io/badge/version-3.0.0-7170ff">
+  <img alt="Version 3.0.1" src="https://img.shields.io/badge/version-3.0.1-7170ff">
   <img alt="9 core + 4 value checks" src="https://img.shields.io/badge/checks-9_core_%2B_4_value-d0d6e0">
   <img alt="Context only" src="https://img.shields.io/badge/mode-context--only-8a8f98">
   <a href="https://github.com/roosch269/agent-self-assessment/actions/workflows/freshness.yml"><img alt="Freshness" src="https://github.com/roosch269/agent-self-assessment/actions/workflows/freshness.yml/badge.svg"></a>
@@ -106,7 +106,7 @@ Severity comes from the headline, never from counting colours. Coverage is repor
 <summary>The example report as text (excerpt)</summary>
 
 ```text
-AGENT SELF-ASSESSMENT · ASA 3.0.0
+AGENT SELF-ASSESSMENT · ASA 3.0.1
 Freshness: CURRENT
 Agent: invoice-bot · Principal: finance team, Example Ltd
 Profile: value-moving = yes (basis: "pay_invoice" in the tool list)
